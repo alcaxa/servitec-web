@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServiTec | Soluciones Tecnológicas para tu Negocio</title>
+  <meta name="description" content="ServiTec Neiva: Soluciones tecnológicas para tu negocio. Sistemas POS para más de 25 rubros, mantenimiento de equipos de cómputo, redes estructuradas, cámaras de seguridad y catálogos digitales. Tel: 3181500936." />
+  
+  <!-- Favicon e Ícono Tecnológico Moderno -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306B6D4'/%3E%3Cstop offset='100%25' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230B0F19'/%3E%3Cpolygon points='32,8 53,20 53,44 32,56 11,44 11,20' fill='none' stroke='url(%23g)' stroke-width='3.5'/%3E%3Cpath d='M22 25h20M32 25v18' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='16' r='3' fill='%2306B6D4'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0F19'/%3E%3Cpolygon points='32,8 53,20 53,44 32,56 11,44 11,20' fill='none' stroke='%2306B6D4' stroke-width='3.5'/%3E%3Cpath d='M22 25h20M32 25v18' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='16' r='3' fill='%2306B6D4'/%3E%3C/svg%3E" />
+
+  <!-- Metadatos para compartir en WhatsApp y Facebook -->
+  <meta property="og:site_name" content="ServiTec" />
+  <meta property="og:title" content="ServiTec | Soluciones Tecnológicas para tu Negocio" />
+  <meta property="og:description" content="Mantenimiento de cómputo, Sistemas POS, cámaras CCTV, redes y catálogos digitales en Neiva. WhatsApp: 3181500936." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=85" />
+  <meta property="og:type" content="website" />
+  <meta property="article:publisher" content="https://www.facebook.com/share/1KudT31fnX/" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0F19;
+      --card: #111827;
+      --borde: #1F2937;
+      --cian: #06B6D4;
+      --naranja: #F97316;
+      --texto: #F3F4F6;
+      --gris: #9CA3AF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+    h1, h2, h3, .logo { font-family: 'Space Grotesk', sans-serif; }
+    body { background: var(--bg); color: var(--texto); padding-bottom: 95px; }
+
+    header {
+      background: rgba(11, 15, 25, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borde); padding: 16px 20px; position: sticky; top: 0; z-index: 20;
+    }
+    .nav { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo {
+      font-size: 1.55rem; font-weight: 700; color: white;
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; letter-spacing: 0.5px;
+    }
+    .logo-text { display: inline-flex; align-items: center; }
+    .logo-text span { color: var(--cian); }
+    .btn-cart-top {
+      background: #164E63; color: #67E8F9; padding: 9px 15px; border-radius: 8px;
+      font-weight: 700; font-size: 0.88rem; border: 1px solid var(--cian); cursor: pointer;
+    }
+
+    .hero {
+      padding: 40px 20px 26px; text-align: center;
+      background: radial-gradient(circle at top, #164E63 0%, #0B0F19 65%);
+    }
+    .hero h1 { font-size: 2.05rem; max-width: 850px; margin: 0 auto 14px; line-height: 1.18; }
+    .hero p { color: var(--gris); max-width: 680px; margin: 0 auto; font-size: 0.96rem; }
+
+    .caja-explicit {
+      background: rgba(23, 32, 51, 0.9); border: 1px solid #334155; border-left: 4px solid var(--naranja);
+      padding: 12px 18px; border-radius: 10px; max-width: 720px; margin: 0 auto 14px;
+      font-size: 0.92rem; color: #E2E8F0; text-align: left;
+    }
+    .caja-explicit strong { color: #FDBA74; }
+
+    .contenedor { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Guía y Pestañas Responsivas (2 columnas en celular, barra en PC) */
+    .tabs-label {
+      font-size: 0.82rem; font-weight: 700; color: var(--cian);
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--borde);
+    }
+    .tab-btn {
+      background: var(--card); color: #D1D5DB; border: 1px solid #374151;
+      padding: 11px 8px; border-radius: 10px; font-weight: 700; font-size: 0.81rem;
+      cursor: pointer; transition: all 0.2s; text-align: center;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      line-height: 1.25;
+    }
+    .tab-btn.tab-all {
+      grid-column: span 2;
+      background: #172033;
+      font-size: 0.85rem;
+    }
+    .tab-btn:hover { border-color: var(--cian); color: white; }
+    .tab-btn.active { background: var(--cian); color: #0B0F19; border-color: var(--cian); }
+    .tab-count {
+      font-size: 0.74rem; opacity: 0.85; font-weight: 700;
+    }
+
+    @media (min-width: 768px) {
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .tab-btn {
+        padding: 11px 18px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+      }
+      .tab-btn.tab-all {
+        grid-column: auto;
+      }
+    }
+
+    .buscador {
+      width: 100%; padding: 12px 16px; border-radius: 10px; border: 1px solid #374151;
+      background: #111827; color: white; font-size: 0.92rem; margin-bottom: 22px;
+    }
+    .buscador:focus { outline: none; border-color: var(--cian); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--borde); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--cian); }
+    .card-img { width: 100%; height: 180px; object-fit: cover; background: #1F2937; display: block; }
+    .card-body { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .sub-tag { font-size: 0.72rem; color: var(--cian); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 6px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { font-size: 0.85rem; color: var(--gris); margin-bottom: 16px; line-height: 1.48; }
+
+    .card-pie { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--borde); padding-top: 12px; }
+    .precio { font-weight: 700; color: #67E8F9; font-size: 1.08rem; }
+    .precio.cotizar { color: #FDBA74; font-size: 0.96rem; }
+    .controles { display: flex; align-items: center; gap: 8px; }
+    .btn-qty {
+      width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--cian);
+      background: transparent; color: var(--cian); font-weight: 700; cursor: pointer;
+    }
+    .btn-add {
+      padding: 8px 14px; border-radius: 8px; border: none;
+      background: var(--cian); color: #0B0F19; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
+
+    /* Mapa, Redes y Ubicación */
+    .info-neiva {
+      margin-top: 44px; background: var(--card); border: 1px solid var(--borde);
+      border-radius: 14px; padding: 24px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+    }
+    @media (min-width: 768px) { .info-neiva { grid-template-columns: 1fr 1.4fr; } }
+    .info-neiva iframe { width: 100%; height: 240px; border: 0; border-radius: 10px; filter: invert(90%) hue-rotate(180deg); }
+
+    .btn-facebook {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
+      background: #1877F2; color: white; text-decoration: none; padding: 10px 16px;
+      border-radius: 8px; font-weight: 700; font-size: 0.88rem; transition: opacity 0.2s;
+    }
+    .btn-facebook:hover { opacity: 0.9; }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding: 20px;
+      text-align: center;
+      border-top: 1px solid var(--borde);
+      color: var(--gris);
+      font-size: 0.85rem;
+    }
+
+    /* Botón Flotante de Dudas WhatsApp */
+    .wa-flotante {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: #052E16;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+      z-index: 28;
+      transition: bottom 0.25s ease, transform 0.2s ease;
+    }
+    .wa-flotante:hover { transform: scale(1.04); }
+    .wa-flotante.subir { bottom: 82px; }
+
+    .barra-flotante {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #0E7490; color: white;
+      padding: 14px 20px; display: none; justify-content: space-between; align-items: center;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.6); cursor: pointer; z-index: 25;
+    }
+    .barra-flotante.visible { display: flex; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none;
+      align-items: center; justify-content: center; z-index: 35; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #111827; border: 1px solid #374151; width: 100%; max-width: 480px;
+      border-radius: 16px; padding: 22px; color: white; max-height: 90vh; overflow-y: auto;
+    }
+    .item-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #1F2937; font-size: 0.9rem; gap: 10px; }
+    .modal input, .modal textarea {
+      width: 100%; padding: 10px; background: #1F2937; border: 1px solid #374151;
+      color: white; border-radius: 8px; margin-top: 5px; margin-bottom: 10px;
+    }
+    .btn-wa {
+      width: 100%; background: #22C55E; color: #052E16; border: none; padding: 13px;
+      border-radius: 10px; font-weight: 800; font-size: 0.96rem; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#06B6D4"/>
+              <stop offset="100%" stop-color="#3B82F6"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,6 55,19 55,45 32,58 9,45 9,19" stroke="url(#logoGrad)" stroke-width="4" fill="#111827"/>
+          <path d="M21 25H43M32 25V44" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="32" cy="16" r="3" fill="#06B6D4"/>
+        </svg>
+        <div class="logo-text">SERVI<span>TEC</span></div>
+      </div>
+      <button class="btn-cart-top" onclick="abrirModal()">🛒 Carrito (<span id="nav-count">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Soluciones tecnológicas para tu negocio</h1>
+    <div class="caja-explicit">
+      <strong>Importante:</strong> Comercializamos únicamente el sistema POS y su licencia (no incluye equipos).
+    </div>
+    <p>Añade los sistemas POS o el servicio que desees al carrito para calcular tu presupuesto y enviarlo directo a WhatsApp (3181500936).</p>
+  </section>
+
+  <div class="contenedor">
+    <div class="tabs-label">Selecciona una categoría de servicio:</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="cambiarTab('POS', this)">🖥️ Sistemas POS <span class="tab-count" id="cnt-POS"></span></button>
+      <button class="tab-btn" onclick="cambiarTab('COMPUTO', this)">💻 Mantenimiento <span class="tab-count" id="cnt-COMPUTO"></span></button>
+      <button class="tab-btn" onclick="cambiarTab('CAMARAS', this)">📹 Cámaras CCTV <span class="tab-count" id="cnt-CAMARAS"></span></button>
+      <button class="tab-btn" onclick="cambiarTab('WEB', this)">🌐 Catálogos Digitales y Landing Page <span class="tab-count" id="cnt-WEB"></span></button>
+      <button class="tab-btn tab-all" onclick="cambiarTab('TODOS', this)">📋 Ver Todos los Servicios <span class="tab-count" id="cnt-TODOS"></span></button>
+    </div>
+
+    <input type="text" class="buscador" id="buscador" placeholder="🔍 Buscar: droguería, odontólogo, portátiles, tienda online, ferretería, parqueadero, boutique..." oninput="dibujar()">
+
+    <div class="grid" id="lista-servicios"></div>
+
+    <section class="info-neiva">
+      <div>
+        <h2 style="margin-bottom:10px; color:var(--cian);">📍 Sede Neiva, Huila</h2>
+        <p style="color:var(--gris); font-size:0.9rem; margin-bottom:12px;">Soporte técnico presencial en Neiva para cámaras, redes y computadores, e implementación de sistemas POS y catálogos digitales.</p>
+        <p style="margin-bottom:6px;"><strong>WhatsApp Directo:</strong> 3181500936</p>
+        <p style="margin-bottom:6px;"><strong>Horario:</strong> Lunes a Sábado: 8:00 AM – 6:00 PM</p>
+        <a class="btn-facebook" href="https://www.facebook.com/share/1KudT31fnX/" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+          Síguenos en Facebook
+        </a>
+      </div>
+      <div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63753.39414925784!2d-75.3188996!3d2.9344839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3b747c5a6b4009%3A0x69acf162bb25539a!2sNeiva%2C%20Huila!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <footer>
+      Derechos reservados © Alexander Rodriguez Ortiz 2026 - Neiva, Huila
+    </footer>
+  </div>
+
+  <!-- Botón flotante para dudas por WhatsApp -->
+  <a id="wa-dudas" class="wa-flotante" href="https://wa.me/573181500936?text=Hola%20ServiTec,%20tengo%20una%20duda%20sobre%20sus%20sistemas%20POS%20o%20servicios" target="_blank">
+    💬 ¿Tienes dudas? Escríbenos
+  </a>
+
+  <div class="barra-flotante" id="barra" onclick="abrirModal()">
+    <div>
+      <strong id="barra-txt">0 servicios</strong>
+      <div style="font-size:0.8rem; opacity:0.9;">Finalizar solicitud por WhatsApp →</div>
+    </div>
+    <div style="font-weight:800; font-size:1.15rem;" id="barra-val">$0</div>
+  </div>
+
+  <div class="modal-bg" id="modal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>Resumen del Carrito</h3>
+        <button onclick="cerrarModal()" style="background:none; border:none; color:white; font-size:1.6rem; cursor:pointer;">&times;</button>
+      </div>
+      <div id="modal-items"></div>
+      <div style="display:flex; justify-content:space-between; padding:12px; background:#1F2937; border-radius:8px; margin:12px 0; font-weight:700; color:#67E8F9;">
+        <span>TOTAL ESTIMADO:</span>
+        <span id="modal-total">$0</span>
+      </div>
+      <form onsubmit="enviarWA(event)">
+        <input type="text" id="cli-nom" required placeholder="Tu nombre o negocio *" />
+        <input type="text" id="cli-dir" required placeholder="Dirección o ciudad (Ej. Neiva) *" />
+        <textarea id="cli-nota" rows="2" placeholder="Observaciones adicionales (opcional)"></textarea>
+        <button type="submit" class="btn-wa">📲 Enviar Carrito a WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP = "573181500936";
+    // PEGA AQUÍ EL ENLACE CSV DE TU GOOGLE SHEETS:
+    const URL_GOOGLE_SHEETS_CSV = "PEGA_AQUI_TU_ENLACE_CSV_DE_GOOGLE_SHEETS";
+
+    const datosRespaldo = [
+      // SISTEMAS POS Y TIENDA ONLINE
+      { id: "pos-tienda", categoria: "POS", subtipo: "E-Commerce y Tecnología", nombre: "Tienda Online con Carrito de Compras", descripcion: "Plataforma web para vender tecnología y productos desde el celular con carrito de compras y pedidos directos.", precio: 1400000, imagen: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=700&q=80", disponible: "SI" },
+      { id: "pos-bout", categoria: "POS", subtipo: "Moda y Calzado", nombre: "Sistema POS Boutiques y Calzado", descripcion: "Gestión de colecciones, ropa, calzado por tallas y colores, clientes frecuentes, separados y reportes.", precio: 700000, imagen: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&q=80", disponible: "SI" },
+      { id: "pos-tec", categoria: "POS", subtipo: "Tecnología y Celulares", nombre: "Sistema POS Tecnología", descripcion: "Control total de ventas, inventario actualizado, gestión de turnos, arqueo y cierre de caja diario, reportes de rentabilidad y facturación ágil.", precio: 700000, imagen: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700&q=80", disponible: "SI" },
+      { id: "pos-com", categoria: "POS", subtipo: "Gastronomía", nombre: "Sistema POS Comidas Rápidas", descripcion: "Toma rápida de pedidos, comandas a cocina, domicilios, combos y cierre de caja.", precio: 850000, imagen: "https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700&q=80", disponible: "SI" },
+      { id: "pos-dep", categoria: "POS", subtipo: "Deportes", nombre: "Sistema POS Almacenes Deportivos", descripcion: "Inventario por tallas, marcas, implementos deportivos, facturación y reportes.", precio: 700000, imagen: "https://images.unsplash.com/photo-1517649763962-0c623066013b?w=700&q=80", disponible: "SI" },
+      { id: "pos-med", categoria: "POS", subtipo: "Salud y Medicina", nombre: "Sistema POS Consultorios Médicos", descripcion: "Agenda de citas, historia clínica digital, fórmulas médicas, pacientes y facturación.", precio: 1200000, imagen: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=700&q=80", disponible: "SI" },
+      { id: "pos-odo", categoria: "POS", subtipo: "Odontología", nombre: "Sistema POS Odontólogos con Odontograma", descripcion: "Incluye odontograma interactivo, evolución de tratamientos, presupuestos, citas y pagos.", precio: 1200000, imagen: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=700&q=80", disponible: "SI" },
+      { id: "pos-abo", categoria: "POS", subtipo: "Servicios Jurídicos", nombre: "Sistema POS para Abogados y Bufetes", descripcion: "Gestión de procesos judiciales, expedientes, clientes, vencimientos y honorarios.", precio: 1400000, imagen: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=700&q=80", disponible: "SI" },
+      { id: "pos-hot", categoria: "POS", subtipo: "Hotelería", nombre: "Sistema POS Hoteles", descripcion: "Control de habitaciones, reservas, check-in / check-out, consumos y facturación.", precio: 1400000, imagen: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700&q=80", disponible: "SI" },
+      { id: "pos-parq", categoria: "POS", subtipo: "Movilidad", nombre: "Sistema POS Parqueaderos", descripcion: "Cobro por minuto, hora, día o mensualidad, tiquetes con código de barras y control de acceso.", precio: 700000, imagen: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=700&q=80", disponible: "SI" },
+      { id: "pos-inm", categoria: "POS", subtipo: "Bienes Raíces", nombre: "Sistema POS para Inmobiliarias", descripcion: "Administración de inmuebles en arriendo y venta, contratos, cánones y propietarios.", precio: 700000, imagen: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80", disponible: "SI" },
+      { id: "pos-alq", categoria: "POS", subtipo: "Automotriz", nombre: "Sistema POS Alquiler de Vehículos", descripcion: "Control de flota, contratos de renta, disponibilidad por fechas, kilometraje y tarifas.", precio: 700000, imagen: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=700&q=80", disponible: "SI" },
+      { id: "pos-lav", categoria: "POS", subtipo: "Automotriz", nombre: "Sistema POS Lavaderos de Autos y Motos", descripcion: "Órdenes de lavado por placa, liquidación de comisiones a operarios e insumos.", precio: 500000, imagen: "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=700&q=80", disponible: "SI" },
+      { id: "pos-bar", categoria: "POS", subtipo: "Estética y Belleza", nombre: "Sistema POS Barberías y Salas de Belleza", descripcion: "Agenda de citas, cálculo automático de porcentajes por estilista/barbero y venta de productos.", precio: 350000, imagen: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=80", disponible: "SI" },
+      { id: "pos-vet", categoria: "POS", subtipo: "Mascotas", nombre: "Sistema POS Veterinarias", descripcion: "Historia clínica de mascotas, vacunas, peluquería canina y venta de pet shop.", precio: 1200000, imagen: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=700&q=80", disponible: "SI" },
+      { id: "pos-drog", categoria: "POS", subtipo: "Salud y Farmacia", nombre: "Sistema POS Droguerías", descripcion: "Control de lotes, alertas de fechas de vencimiento, laboratorio, inventario y caja.", precio: 700000, imagen: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=700&q=80", disponible: "SI" },
+      { id: "pos-fruv", categoria: "POS", subtipo: "Alimentos", nombre: "Sistema POS Fruver", descripcion: "Venta ágil por peso/gramaje, control de merma, códigos de barras y caja rápida.", precio: 700000, imagen: "https://images.unsplash.com/photo-1542838132-92c53300491e?w=700&q=80", disponible: "SI" },
+      { id: "pos-rest", categoria: "POS", subtipo: "Gastronomía", nombre: "Sistema POS Restaurantes", descripcion: "Mapa de mesas, división de cuentas, comandas a cocina, propinas y domicilios.", precio: 850000, imagen: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=80", disponible: "SI" },
+      { id: "pos-nat", categoria: "POS", subtipo: "Salud Natural", nombre: "Sistema POS Tiendas Naturistas", descripcion: "Inventario por presentaciones, lotes, vencimientos, asesoría a clientes y ventas.", precio: 700000, imagen: "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=700&q=80", disponible: "SI" },
+      { id: "pos-sup", categoria: "POS", subtipo: "Comercio Masivo", nombre: "Sistema POS Supermercados", descripcion: "Cajas múltiples, lectura rápida de códigos de barras, promociones, proveedores e inventario.", precio: 700000, imagen: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=700&q=80", disponible: "SI" },
+      { id: "pos-ferr", categoria: "POS", subtipo: "Construcción", nombre: "Sistema POS Ferreterías", descripcion: "Venta por unidad, metro o caja, cotizaciones rápidas, créditos a clientes y bodegas.", precio: 700000, imagen: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=700&q=80", disponible: "SI" },
+      { id: "pos-moto", categoria: "POS", subtipo: "Automotriz", nombre: "Sistema POS Repuestos de Motos", descripcion: "Búsqueda por referencia, modelo de moto, compatibilidad, órdenes de taller e inventario.", precio: 700000, imagen: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?w=700&q=80", disponible: "SI" },
+      { id: "pos-carr", categoria: "POS", subtipo: "Automotriz", nombre: "Sistema POS Repuestos de Carros", descripcion: "Control de referencias OEM, marcas, ubicación en estantería, cotizaciones y ventas.", precio: 700000, imagen: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=700&q=80", disponible: "SI" },
+      { id: "pos-pres", categoria: "POS", subtipo: "Financiero", nombre: "Sistema POS para Prestamistas", descripcion: "Control de cartera, cuotas diarias/semanales/mensuales, intereses, abonos y rutas de cobro.", precio: 800000, imagen: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=80", disponible: "SI" },
+      { id: "pos-emp", categoria: "POS", subtipo: "Financiero", nombre: "Sistema POS para Casas de Empeño", descripcion: "Contratos de retroventa, control de joyas, cadenas, anillos y prendas en vitrina, plazos y prórrogas.", precio: 800000, imagen: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700&q=80", disponible: "SI" },
+
+      // MANTENIMIENTO DE CÓMPUTO Y REDES ESTRUCTURADAS
+      { id: "pc-soft", categoria: "COMPUTO", subtipo: "Mantenimiento Software", nombre: "Mantenimiento de Cómputo (Software)", descripcion: "Formateo, respaldo de información, instalación de programas y optimización del sistema.", precio: 70000, imagen: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=80", disponible: "SI" },
+      { id: "pc-hard", categoria: "COMPUTO", subtipo: "Mantenimiento Hardware PC", nombre: "Mantenimiento de Cómputo (Hardware)", descripcion: "Limpieza física interna profunda de computador de escritorio, cambio de pasta térmica y revisión de componentes.", precio: 100000, imagen: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=700&q=80", disponible: "SI" },
+      { id: "pc-port", categoria: "COMPUTO", subtipo: "Mantenimiento Portátiles", nombre: "Mantenimiento de Hardware para Portátiles", descripcion: "Desarme técnico especializado de laptop, limpieza de sistema de refrigeración, cambio de pasta térmica de alto rendimiento y ajuste.", precio: 130000, imagen: "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?w=700&q=80", disponible: "SI" },
+      { id: "pc-red", categoria: "COMPUTO", subtipo: "Conectividad y Redes", nombre: "Redes Estructuradas", descripcion: "Instalación y organización moderna de cableado estructurado, patch panels, ponchado de puntos de red y racks para oficinas.", precio: 0, imagen: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=700&q=80", disponible: "SI" },
+
+      // CÁMARAS DE SEGURIDAD (Sin precio fijo - A cotizar)
+      { id: "cam-inst", categoria: "CAMARAS", subtipo: "Instalación CCTV", nombre: "Instalación de Cámaras de Seguridad", descripcion: "Montaje técnico profesional de cámaras CCTV en Neiva, cableado y visualización remota en celular.", precio: 0, imagen: "https://images.unsplash.com/photo-1582139329536-e7284fece509?w=700&q=80", disponible: "SI" },
+      { id: "cam-mant", categoria: "CAMARAS", subtipo: "Mantenimiento CCTV", nombre: "Mantenimiento de Cámaras de Seguridad", descripcion: "Revisión técnica de DVR, fuentes, conectores, limpieza de lentes y ajuste de conexión remota.", precio: 0, imagen: "https://images.unsplash.com/photo-1551703599-6b3e8379aa8c?w=700&q=80", disponible: "SI" },
+
+      // CATÁLOGOS DIGITALES Y LANDING PAGE
+      { id: "web-tda", categoria: "WEB", subtipo: "E-Commerce WhatsApp", nombre: "Catálogo Digital (Carrito y Pedidos WhatsApp)", descripcion: "Tu catálogo digital con carrito de compras y pedidos automáticos directo a tu WhatsApp.", precio: 400000, imagen: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700&q=80", disponible: "SI" },
+      { id: "web-tarj", categoria: "WEB", subtipo: "Identidad Digital", nombre: "Creación de Tarjetas Digitales Interactivas", descripcion: "Tarjetas de presentación digitales con enlaces directos a WhatsApp, redes sociales, ubicación, catálogo y guardado de contacto con un toque.", precio: 120000, imagen: "https://images.unsplash.com/photo-1522204523234-8729aa6e3d5f?w=700&q=80", disponible: "SI" },
+      { id: "web-med", categoria: "WEB", subtipo: "Desarrollo a la Medida", nombre: "Software a la Medida y Landing Pages", descripcion: "Desarrollamos sistemas administrativos, páginas web y aplicaciones adaptadas a tu empresa.", precio: 500000, imagen: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&q=80", disponible: "SI" }
+    ];
+
+    let items = [];
+    let catActual = "POS";
+    let carrito = {};
+    const pesos = (n) => Number(n) > 0 ? "$" + Number(n).toLocaleString("es-CO") : "A cotizar";
+
+    function parseCSV(texto) {
+      const filas = texto.trim().split(/\r?\n/);
+      const cabeceras = filas[0].split(",").map(c => c.trim().toLowerCase());
+      return filas.slice(1).map(linea => {
+        const valores = linea.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || linea.split(",");
+        const obj = {};
+        cabeceras.forEach((cab, i) => {
+          obj[cab] = (valores[i] || "").replace(/^"|"$/g, "").trim();
+        });
+        return obj;
+      });
+    }
+
+    function actualizarContadoresTabs() {
+      const conteos = { POS: 0, COMPUTO: 0, CAMARAS: 0, WEB: 0, TODOS: items.length };
+      items.forEach(i => { if (conteos[i.categoria] !== undefined) conteos[i.categoria]++; });
+      for (const [cat, total] of Object.entries(conteos)) {
+        const el = document.getElementById("cnt-" + cat);
+        if (el) el.textContent = `(${total})`;
+      }
+    }
+
+    async function iniciar() {
+      let fuente = datosRespaldo;
+      if (URL_GOOGLE_SHEETS_CSV.startsWith("http")) {
+        try {
+          const resp = await fetch(URL_GOOGLE_SHEETS_CSV + "&t=" + Date.now());
+          const csv = await resp.text();
+          fuente = parseCSV(csv);
+        } catch (e) { console.warn("Usando catálogo de respaldo"); }
+      }
+      items = fuente
+        .filter(x => (x.disponible || "").toUpperCase() === "SI")
+        .map(x => ({
+          id: x.id,
+          categoria: (x.categoria || "POS").toUpperCase(),
+          subtipo: x.subtipo || x.categoria,
+          nombre: x.nombre,
+          desc: x.descripcion || "",
+          precio: Number(x.precio) || 0,
+          img: x.imagen || "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80"
+        }));
+      actualizarContadoresTabs();
+      dibujar();
+    }
+
+    function cambiarTab(cat, btn) {
+      catActual = cat;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      dibujar();
+    }
+
+    function dibujar() {
+      const q = document.getElementById("buscador").value.toLowerCase().trim();
+      const filtrados = items.filter(item => {
+        const coincideCat = catActual === "TODOS" || item.categoria === catActual;
+        const coincideTexto = !q || item.nombre.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.subtipo.toLowerCase().includes(q);
+        return coincideCat && coincideTexto;
+      });
+
+      document.getElementById("lista-servicios").innerHTML = filtrados.length === 0
+        ? `<p style="color:var(--gris); grid-column:1/-1; text-align:center; padding:30px;">No se encontraron servicios en esta sección.</p>`
+        : filtrados.map(item => {
+            const cant = carrito[item.id] || 0;
+            const esCotizar = item.precio === 0;
+            return `
+              <div class="card">
+                <img class="card-img" src="${item.img}" alt="${item.nombre}" loading="lazy">
+                <div class="card-body">
+                  <div>
+                    <div class="sub-tag">${item.subtipo}</div>
+                    <h3>${item.nombre}</h3>
+                    <p>${item.desc}</p>
+                  </div>
+                  <div class="card-pie">
+                    <span class="precio ${esCotizar ? 'cotizar' : ''}">${pesos(item.precio)}</span>
+                    <div class="controles">
+                      ${cant === 0
+                        ? `<button class="btn-add" onclick="modificar('${item.id}', 1)">+ Agregar</button>`
+                        : `<button class="btn-qty" onclick="modificar('${item.id}', -1)">-</button><strong>${cant}</strong><button class="btn-qty" onclick="modificar('${item.id}', 1)">+</button>`}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+      actualizarBarra();
+    }
+
+    function modificar(id, delta) {
+      const n = (carrito[id] || 0) + delta;
+      if (n <= 0) delete carrito[id];
+      else carrito[id] = n;
+      dibujar();
+      if (document.getElementById("modal").classList.contains("open")) dibujarModal();
+    }
+
+    function totales() {
+      let total = 0, cant = 0, hayCotizacion = false;
+      for (const [id, c] of Object.entries(carrito)) {
+        const p = items.find(i => i.id === id);
+        if (p) {
+          total += p.precio * c;
+          cant += c;
+          if (p.precio === 0) hayCotizacion = true;
+        }
+      }
+      return { total, cant, hayCotizacion };
+    }
+
+    function actualizarBarra() {
+      const { total, cant, hayCotizacion } = totales();
+      document.getElementById("nav-count").textContent = cant;
+      const barra = document.getElementById("barra");
+      const btnDudas = document.getElementById("wa-dudas");
+      if (cant > 0) {
+        barra.classList.add("visible");
+        btnDudas.classList.add("subir");
+        document.getElementById("barra-txt").textContent = `${cant} servicio(s) en carrito`;
+        document.getElementById("barra-val").textContent = total > 0
+          ? (hayCotizacion ? pesos(total) + " + Cotización" : pesos(total))
+          : "Por cotizar";
+      } else {
+        barra.classList.remove("visible");
+        btnDudas.classList.remove("subir");
+        cerrarModal();
+      }
+    }
+
+    function abrirModal() {
+      if (Object.keys(carrito).length === 0) return alert("Agrega servicios al carrito primero.");
+      dibujarModal();
+      document.getElementById("modal").classList.add("open");
+    }
+    function cerrarModal() { document.getElementById("modal").classList.remove("open"); }
+
+    function dibujarModal() {
+      const { total, hayCotizacion } = totales();
+      document.getElementById("modal-items").innerHTML = Object.entries(carrito).map(([id, c]) => {
+        const p = items.find(i => i.id === id);
+        const subtotalTxt = p.precio > 0 ? pesos(p.precio * c) : "A cotizar";
+        return `
+          <div class="item-row">
+            <div><strong>${c}x</strong> ${p.nombre}</div>
+            <div style="display:flex; align-items:center; gap:6px; white-space:nowrap;">
+              <span>${subtotalTxt}</span>
+              <button class="btn-qty" onclick="modificar('${id}', -1)">-</button>
+              <button class="btn-qty" onclick="modificar('${id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("modal-total").textContent = total > 0
+        ? (hayCotizacion ? pesos(total) + " + Cotización" : pesos(total))
+        : "Solicitar Cotización";
+    }
+
+    function enviarWA(e) {
+      e.preventDefault();
+      const nom = document.getElementById("cli-nom").value.trim();
+      const dir = document.getElementById("cli-dir").value.trim();
+      const nota = document.getElementById("cli-nota").value.trim();
+      const { total, hayCotizacion } = totales();
+
+      let lista = "";
+      for (const [id, c] of Object.entries(carrito)) {
+        const p = items.find(i => i.id === id);
+        const valTxt = p.precio > 0 ? pesos(p.precio * c) : "A cotizar";
+        lista += `• ${c}x ${p.nombre} (${valTxt})\n`;
+      }
+      const totalFinal = total > 0
+        ? (hayCotizacion ? `${pesos(total)} + servicios por cotizar` : pesos(total))
+        : "Por cotizar";
+
+      let msg = `*PEDIDO SERVITEC*\n\n*Cliente:* ${nom}\n*Ubicación:* ${dir}\n`;
+      if (nota) msg += `*Notas:* ${nota}\n`;
+      msg += `\n*Servicios:*\n${lista}\n*TOTAL ESTIMADO: ${totalFinal}*`;
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    iniciar();
+  </script>
+</body>
+</html>
